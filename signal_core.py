@@ -1,4 +1,4 @@
-"""QuickMart Signal core: data gate and analysis behind the weekly market brief for grocery-delivery strategy and operations analysts.
+"""ShelfSignal core: data gate and analysis behind the weekly market brief for grocery-delivery strategy and operations analysts.
 
 Wraps the QuickMart data pipeline (Assignments 3-4) in a Streamlit interface. Every number is
 calculated in code from the verified dataset, and every alert and action cites the record IDs behind it.
@@ -252,11 +252,13 @@ def brief_html(headline, acts, alerts, stats, settings):
     alert_rows = "".join(f"<tr><td>{a['level']}</td><td><a href='{esc(a['url'])}'>{esc(a['title'])}</a><br>"
                          f"<small>{esc(a['so_what'])}</small></td><td>{a['date']}</td><td><small>{a['id']}</small></td></tr>"
                          for a in alerts[:10])
-    return f"""<!doctype html><html><head><meta charset='utf-8'><title>QuickMart Signal brief</title>
-<style>body{{font-family:Segoe UI,Arial,sans-serif;max-width:900px;margin:24px auto;color:#14213d}}
-table{{border-collapse:collapse;width:100%;margin:8px 0 18px}}td,th{{border:1px solid #dde;padding:6px;text-align:left;vertical-align:top}}
-th{{background:#eef5f0}}h1{{color:#0a6b3d}}</style></head><body>
-<h1>QuickMart Signal: weekly market brief</h1><p><i>Generated {date.today():%B %d, %Y} · {stats['total']} verified records ·
+    return f"""<!doctype html><html><head><meta charset='utf-8'><title>ShelfSignal brief</title>
+<style>body{{font-family:'Hanken Grotesk',Segoe UI,Arial,sans-serif;max-width:900px;margin:24px auto;padding:0 20px;color:#F2ECE2;background:#141113}}
+table{{border-collapse:collapse;width:100%;margin:8px 0 18px}}td,th{{border:1px solid #3A2F31;background:#F2ECE2;color:#1A1416;padding:6px;text-align:left;vertical-align:top}}
+td small{{color:#6E645D}}th{{background:#5E1218;color:#F2ECE2}}h1,h2,h3{{font-family:Newsreader,Georgia,serif;font-weight:500;color:#F2ECE2}}
+a{{color:#D8C29A}}td a{{color:#A3212B;font-weight:600}}i,body>p>small{{color:#B5ACA4}}hr{{border:0;border-top:2px dashed #D8C29A;opacity:.55}}</style></head><body>
+<div style='display:flex;align-items:center;gap:12px'><svg viewBox='0 0 120 120' width='44' height='44' xmlns='http://www.w3.org/2000/svg' aria-label='ShelfSignal logo'><circle cx='60' cy='60' r='46' fill='#A3212B'/><g transform='rotate(-12 60 60)'><path d='M78 26 C 44 18, 31 46, 60 59 C 87 71, 79 102, 42 94' fill='none' stroke='#F2ECE2' stroke-width='12' stroke-linecap='round'/><path d='M78 26 C 44 18, 31 46, 60 59 C 87 71, 79 102, 42 94' fill='none' stroke='#A3212B' stroke-width='3' stroke-dasharray='3 5'/></g></svg>
+<h1 style='margin:0'>ShelfSignal: weekly brief</h1></div><p style='color:#D8C29A;margin-top:6px'>Every late order goes to review.</p><hr><p><i>Generated {date.today():%B %d, %Y} · {stats['total']} verified records ·
 {settings}</i></p><h2>{esc(headline)}</h2><h3>Recommended actions</h3>
 <table><tr><th>Priority</th><th>Action</th><th>Owner</th><th>Measure</th><th>When</th><th>Sources</th></tr>{act_rows}</table>
 <h3>Competitor alerts</h3><table><tr><th>Level</th><th>What happened / so what</th><th>Date</th><th>Source</th></tr>{alert_rows}</table>
